@@ -731,7 +731,11 @@
       if (t >= -0.062 && t < -0.056) return -0.32 * spikePol;
 
       // 右室心尖部ペーシング＝左脚ブロック様＋左軸偏位ベクトル
-      if (['V1', 'V2', 'V3', 'V4', 'III', 'aVF'].includes(leadName)) {
+      if (leadName === 'aVR') {
+        // aVRは陰性主体（QRS陰性＋T波陽性）
+        v += gauss(t, 0.005, 0.034, -0.85);
+        v += gauss(t, 0.250, 0.075, 0.25);
+      } else if (['V1', 'V2', 'V3', 'V4', 'III', 'aVF'].includes(leadName)) {
         v += gauss(t, 0.005, 0.034, -1.15);
         v += gauss(t, 0.250, 0.075, 0.30);
       } else if (leadName === 'II') {
